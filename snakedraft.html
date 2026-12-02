@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>College &amp; Career Fair — Snake Draft Scheduler</title>
-  <!-- Tailwind CSS -->
+  <title>College &amp; Career Fair Snake Draft Scheduler</title>
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
+  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,46 +14,49 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    /* Custom subtle scrollbar for tables */
+    /* Smooth subtle scrollbar for large tables and category lists */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
       background: #f1f5f9;
+      border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
-      border-radius: 9999px;
+      border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <!-- Top Navigation / Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <!-- Snake / Draft Shuffle Icon -->
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Career Fair Snake Draft Scheduler</h1>
-          <p class="text-xs sm:text-sm text-slate-500">Fair multi-session allocation (up to 6 sessions) with custom caps &amp; ranked preferences</p>
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Career Fair Snake Draft Scheduler</h1>
+            <p class="text-xs text-slate-500">Fair, multi-session student placement with custom room caps &amp; full category detection</p>
+          </div>
         </div>
       </div>
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <button id="btnLoadSample" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition cursor-pointer">
-          Load Sample Data (36 Students)
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnLoadSample" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+          Load Sample CSV Data
         </button>
-        <button id="btnDownloadCsv" type="button" disabled class="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-lg shadow-sm transition flex items-center gap-1.5 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="btnDownloadCsv" type="button" disabled class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
           Download Final CSV
@@ -62,327 +65,262 @@
     </div>
   </header>
 
-  <!-- Notification Banner (Replaces alert()) -->
-  <div id="toastBanner" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
-    <div id="toastContent" class="p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 shadow-sm">
-      <span id="toastMessage" class="font-medium"></span>
-      <button type="button" onclick="hideToast()" class="text-xs font-semibold uppercase tracking-wider opacity-75 hover:opacity-100 px-2 py-1 rounded cursor-pointer">Dismiss</button>
-    </div>
+  <!-- Notification Banner (Replaces alert) -->
+  <div id="toastBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <div id="toastContent" class="rounded-xl px-4 py-3 text-sm font-medium flex items-center justify-between shadow-xs border"></div>
   </div>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
 
-    <!-- Step 1 & Step 2 Grid: Upload/Paste + Configuration -->
+    <!-- Top Configuration Grid: Step 1 (Data Input) & Step 2 (Draft Rules) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-      <!-- Left Card: CSV Data Upload / Paste & Column Mapping (7 cols) -->
-      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-4">
+      <!-- STEP 1: Upload or Paste Student CSV -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
-              Import Student Selections
-            </h2>
+          <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
-              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-                <button id="btnModeUpload" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer">
-                  Upload CSV
-                </button>
-                <button id="btnModePaste" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                  Paste Data
-                </button>
-              </div>
-              <span id="fileStatusBadge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
-                No data loaded
-              </span>
+              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">1</span>
+              <h2 class="text-base font-bold text-slate-900">Import Student Selections CSV</h2>
             </div>
-          </div>
 
-          <!-- Mode A: Drag & Drop / File Input Zone -->
-          <div id="uploadModePanel">
-            <label for="csvFileInput" id="dropZone" class="mt-1 flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/30 rounded-xl p-5 text-center cursor-pointer transition">
-              <svg class="w-8 h-8 text-indigo-500 mb-2" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-              </svg>
-              <span class="text-sm font-semibold text-slate-800">Click to select CSV or drag &amp; drop here</span>
-              <span class="text-xs text-slate-500 mt-1">Columns: <code class="bg-slate-200/70 px-1 rounded">First Name</code>, <code class="bg-slate-200/70 px-1 rounded">Last Name</code>, <code class="bg-slate-200/70 px-1 rounded">Choice 1</code> ... <code class="bg-slate-200/70 px-1 rounded">Choice N</code></span>
-              <input id="csvFileInput" type="file" accept=".csv,.txt,text/csv,text/plain" class="hidden" />
-            </label>
-          </div>
-
-          <!-- Mode B: Direct Copy & Paste CSV / TSV Box -->
-          <div id="pasteModePanel" class="hidden space-y-2 mt-1">
-            <textarea id="csvPasteArea" rows="5" placeholder="Paste rows directly from Excel, Google Sheets, or a CSV file (including header row)..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-slate-500">Supports comma-separated (.csv) and tab-separated (Excel/Sheets copy-paste)</span>
-              <button id="btnLoadPasted" type="button" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer">
-                Load Pasted Data
+            <!-- Input Mode Switcher -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button id="tabUploadMode" type="button" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition cursor-pointer">
+                Upload CSV
+              </button>
+              <button id="tabPasteMode" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                Paste Data
               </button>
             </div>
           </div>
 
-          <!-- Detected Columns Mapping -->
-          <div id="columnMappingPanel" class="hidden mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Detected Columns</span>
-              <span id="detectedCounts" class="text-xs font-semibold text-indigo-700"></span>
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+            Supports multi-column Google Forms exports (<code class="bg-slate-100 px-1 py-0.5 rounded">Select ONE of the following</code>), standard ranked columns (<code class="bg-slate-100 px-1 py-0.5 rounded">Choice 1..N</code>), and category grids.
+          </p>
+
+          <!-- Upload Mode Panel -->
+          <div id="panelUploadMode">
+            <label for="csvFileInput" id="dropZone" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/30 rounded-2xl p-6 text-center cursor-pointer transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-indigo-500 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span class="text-sm font-semibold text-slate-800">Click to select a .CSV file or drag &amp; drop here</span>
+              <span id="uploadedFileName" class="text-xs text-slate-500 mt-1">No file chosen yet</span>
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Paste Mode Panel -->
+          <div id="panelPasteMode" class="hidden space-y-2.5">
+            <textarea id="csvPasteArea" rows="5" placeholder="Paste your CSV or spreadsheet rows here (including the header row)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <div class="flex justify-end">
+              <button id="btnParsePasted" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer">
+                Import Pasted Data
+              </button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          </div>
+
+          <!-- Column Mapping & Detection Summary -->
+          <div id="columnMappingPanel" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700">Detected Columns &amp; Categories</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="detectedCounts" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">0 Students</span>
+                <span id="choiceColumnsList" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">0 Choice Columns</span>
+                <span id="detectedTopicsBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">0 Unique Types</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="mapFirstName" class="block font-semibold text-slate-700 mb-1">First Name</label>
-                <select id="mapFirstName" class="w-full rounded-lg border-slate-300 bg-white px-2.5 py-1.5 text-slate-800 font-medium focus:ring-indigo-500 focus:border-indigo-500"></select>
+                <label for="mapFirstName" class="block text-xs font-medium text-slate-600 mb-1">First Name Column</label>
+                <select id="mapFirstName" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
               </div>
               <div>
-                <label for="mapLastName" class="block font-semibold text-slate-700 mb-1">Last Name</label>
-                <select id="mapLastName" class="w-full rounded-lg border-slate-300 bg-white px-2.5 py-1.5 text-slate-800 font-medium focus:ring-indigo-500 focus:border-indigo-500"></select>
-              </div>
-              <div>
-                <span class="block font-semibold text-slate-700 mb-1">Ranked Choices Found</span>
-                <div id="choiceColumnsList" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-slate-700 font-medium truncate">
-                  —
-                </div>
+                <label for="mapLastName" class="block text-xs font-medium text-slate-600 mb-1">Last Name Column</label>
+                <select id="mapLastName" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Optional Session Availability Restriction Upload -->
-        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <div>
-            <span class="font-semibold text-slate-700">Optional:</span> Upload Session Availability CSV (restricts speakers to specific sessions)
+        <!-- Optional Session Availability CSV -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="text-xs text-slate-500">
+            <strong class="text-slate-700">Optional:</strong> Restrict presenters to specific sessions
           </div>
           <div class="flex items-center gap-2">
-            <label for="sessionCsvInput" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer transition">
-              Upload Availability CSV
+            <label for="sessionScheduleInput" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 cursor-pointer transition">
+              Upload Session Schedule CSV
+              <input id="sessionScheduleInput" type="file" accept=".csv,text/csv" class="hidden" />
             </label>
-            <button id="btnClearSessionCsv" type="button" class="hidden text-rose-600 hover:underline font-medium cursor-pointer">Clear</button>
-            <input id="sessionCsvInput" type="file" accept=".csv,.txt,text/csv,text/plain" class="hidden" />
+            <span id="sessionScheduleStatus" class="text-xs text-slate-400">All sessions open</span>
           </div>
         </div>
-        <div id="sessionCsvStatus" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></div>
       </section>
 
-      <!-- Right Card: Snake Draft Settings & Run Trigger (5 cols) -->
-      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-5">
+      <!-- STEP 2: Snake Draft & Room Cap Settings -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div class="space-y-4">
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">2</span>
-            Configure Draft &amp; Session Caps
-          </h2>
+            <h2 class="text-base font-bold text-slate-900">Configure Sessions &amp; Draft Rules</h2>
+          </div>
 
-          <div class="grid grid-cols-2 gap-4">
-            <!-- Default Max Capacity Per Session -->
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label for="roomCapInput" class="block text-xs font-semibold text-slate-700 mb-1">Default Cap Per Session</label>
-              <div class="flex items-center gap-1.5">
-                <input id="roomCapInput" type="number" min="1" max="500" value="25" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-                <button id="btnApplyDefaultCap" type="button" title="Reset all individual topic caps to this default" class="shrink-0 px-2.5 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg transition cursor-pointer">
-                  Apply All
-                </button>
-              </div>
-              <p class="text-[11px] text-slate-500 mt-1">Applied to new or reset topics</p>
+              <label for="roomCapInput" class="block text-xs font-semibold text-slate-700 mb-1">Default Cap Per Room</label>
+              <input id="roomCapInput" type="number" min="1" max="500" value="25" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
-
-            <!-- Number of Sessions Per Student (Up to 6) -->
             <div>
-              <label for="numSessionsInput" class="block text-xs font-semibold text-slate-700 mb-1">Sessions Per Student</label>
-              <select id="numSessionsInput" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                <option value="2">2 Sessions (Session 1–2)</option>
-                <option value="3" selected>3 Sessions (Session 1–3)</option>
-                <option value="4">4 Sessions (Session 1–4)</option>
-                <option value="5">5 Sessions (Session 1–5)</option>
-                <option value="6">6 Sessions (Session 1–6)</option>
+              <label for="numSessionsInput" class="block text-xs font-semibold text-slate-700 mb-1">Number of Sessions</label>
+              <select id="numSessionsInput" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="2">2 Sessions</option>
+                <option value="3" selected>3 Sessions</option>
+                <option value="4">4 Sessions</option>
+                <option value="5">5 Sessions</option>
+                <option value="6">6 Sessions</option>
               </select>
-              <p class="text-[11px] text-slate-500 mt-1">Snake draft rounds (up to 6)</p>
             </div>
           </div>
 
-          <!-- Draft Fairness Options -->
+          <!-- Fairness & Choice Checkboxes -->
           <div class="space-y-2.5 pt-1">
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input id="chkRandomizeOrder" type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span class="text-xs text-slate-700 leading-snug">
-                <strong class="font-semibold text-slate-900">Randomize initial lottery order</strong> (Prevents alphabetical bias so "A" last names don't always pick first)
+                <strong class="font-semibold text-slate-900">Randomize initial lottery order</strong> (Prevents alphabetical bias so Z-names get equal first-pick odds)
               </span>
             </label>
 
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input id="chkSatisfactionRound3" type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span class="text-xs text-slate-700 leading-snug">
-                <strong class="font-semibold text-slate-900">Fairness tie-breaker in Session 3+</strong> (Students with lower satisfaction scores from earlier sessions pick first)
+                <strong class="font-semibold text-slate-900">Fairness tie-breaker in Session 3+</strong> (Students with lower-ranked earlier picks move to the front)
               </span>
             </label>
 
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input id="chkBalanceEmptyRooms" type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span class="text-xs text-slate-700 leading-snug">
-                <strong class="font-semibold text-slate-900">Ensure no topic is excluded</strong> (Balances placement across sessions &amp; fills open seats so every listed choice gets attendees)
+                <strong class="font-semibold text-slate-900">Ensure no chosen topic is excluded</strong> (Balances placement across sessions &amp; prioritizes under-enrolled rooms within a student's selected choices)
+              </span>
+            </label>
+
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="chkStrictChoicesOnly" type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-xs text-slate-700 leading-snug">
+                <strong class="font-semibold text-slate-900">Only assign from student's selected choices</strong> (Do not force students into unselected categories; uncheck to auto-fill remaining open slots)
               </span>
             </label>
           </div>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
-          <button id="btnGenerate" type="button" class="flex-1 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+        <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-2.5">
+          <button id="btnRunDraft" type="button" disabled class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition cursor-pointer">
             Run Snake Draft
           </button>
-          <button id="btnReroll" type="button" title="Generate new random lottery numbers and re-run" class="py-2.5 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl border border-slate-200 transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            Re-Roll
+          <button id="btnReshuffleDraft" type="button" disabled title="Generate a brand-new random lottery order" class="py-2.5 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            Reshuffle Lottery
           </button>
         </div>
       </section>
     </div>
 
-    <!-- Step 3: Individual Topic / Presenter Cap Editor (Shown once CSV is loaded) -->
-    <section id="customCapsSection" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">3</span>
-            Individual Session / Topic Caps
-          </h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            Customize the maximum number of students allowed per session block for each presenter or topic. Changes update the draft automatically.
-          </p>
-        </div>
+    <!-- STEP 3: Individual Category / Topic Room Caps -->
+    <section id="topicCapsSection" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-2">
-          <span id="totalCapacityBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-            Total Seats / Session: 0
-          </span>
-          <button id="btnToggleCapsGrid" type="button" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
-            Collapse
+          <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">3</span>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">
+              Individual Session / Category Room Caps (<span id="categoryCapTotalCount">0</span> Total Types)
+            </h2>
+            <p class="text-xs text-slate-500">All detected career categories from your CSV are listed below. Customize any room's seat limit and re-run.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchCategoryCapInput" type="text" placeholder="Filter categories..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btnApplyDefaultCapAll" type="button" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer">
+            Reset All to Default Cap
           </button>
         </div>
       </div>
 
-      <div id="customCapsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-72 overflow-y-auto pr-1">
-        <!-- Populated dynamically with each topic and its individual cap input -->
+      <div id="topicCapsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 max-h-96 overflow-y-auto pr-1"></div>
+    </section>
+
+    <!-- STEP 4: Results Dashboard (Metrics + Student Schedules & Room Occupancy Tabs) -->
+    <section id="resultsSection" class="hidden space-y-5">
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">Total Students Scheduled</p>
+          <p id="statTotalStudents" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">Avg Choice Rank <span class="text-[11px] text-slate-400">(Lower = Better)</span></p>
+          <p id="statAvgRank" class="text-2xl font-bold text-indigo-600 mt-1">—</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">Received 1st Choice</p>
+          <p id="statGotFirstChoice" class="text-2xl font-bold text-emerald-600 mt-1">0%</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <p class="text-xs font-medium text-slate-500">Detected Categories / Types</p>
+          <p id="statActiveTopics" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Results Table Container -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <!-- Tab Bar & Search -->
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/60">
+          <div class="inline-flex rounded-xl bg-slate-200/70 p-1 text-xs font-semibold self-start">
+            <button id="viewTabStudents" type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">
+              Student Schedules
+            </button>
+            <button id="viewTabRooms" type="button" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Session Occupancy (All <span id="tabRoomsCount">0</span>)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="searchScheduleInput" type="text" placeholder="Search student or session..." class="w-full sm:w-64 rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Student Schedules View -->
+        <div id="studentSchedulesPanel" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="studentTableHead" class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500"></thead>
+            <tbody id="studentTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Room Occupancy View -->
+        <div id="roomOccupancyPanel" class="hidden overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead id="roomTableHead" class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500"></thead>
+            <tbody id="roomTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- Results Section (Hidden until generated) -->
-    <div id="resultsContainer" class="hidden space-y-6">
-
-      <!-- KPI Summary Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Students Scheduled</p>
-          <p id="kpiTotalStudents" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-          <p id="kpiRoomCapNote" class="text-xs text-slate-500 mt-1">Custom Topic Caps Active</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Received #1 Choice</p>
-          <p id="kpiFirstChoicePct" class="text-2xl font-bold text-emerald-600 mt-1">0%</p>
-          <p class="text-xs text-slate-500 mt-1">At least once in schedule</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Received Top 3 Choice</p>
-          <p id="kpiTopThreePct" class="text-2xl font-bold text-indigo-600 mt-1">0%</p>
-          <p class="text-xs text-slate-500 mt-1">Across all assigned sessions</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p class="text-xs font-medium text-slate-500">Average Choice Rank</p>
-          <p id="kpiAvgRank" class="text-2xl font-bold text-slate-900 mt-1">0.00</p>
-          <p id="kpiActiveSessions" class="text-xs text-slate-500 mt-1">0 active topics</p>
-        </div>
-      </div>
-
-      <!-- Tabs & Search Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/60">
-          <!-- Tab Buttons -->
-          <div class="flex items-center gap-2">
-            <button id="tabStudents" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
-              Student Schedules
-            </button>
-            <button id="tabRooms" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition cursor-pointer">
-              Session Occupancy &amp; Caps
-            </button>
-          </div>
-
-          <!-- Search / Sort Controls -->
-          <div id="studentControls" class="flex items-center gap-2">
-            <div class="relative flex-1 sm:w-64">
-              <input id="searchInput" type="text" placeholder="Search student or session..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <select id="sortSelect" class="py-1.5 px-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white text-slate-700 font-medium">
-              <option value="lastName">Sort: Last Name (A–Z)</option>
-              <option value="firstName">Sort: First Name (A–Z)</option>
-              <option value="lottery">Sort: Lottery # (1–N)</option>
-              <option value="avgRank">Sort: Avg Choice Rank</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Tab 1: Student Schedules Table -->
-        <div id="panelStudents" class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr id="studentTableHead" class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                <!-- Populated dynamically -->
-              </tr>
-            </thead>
-            <tbody id="studentTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Tab 2: Session Room Counts Table -->
-        <div id="panelRooms" class="hidden overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr id="roomTableHead" class="bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                <!-- Populated dynamically -->
-              </tr>
-            </thead>
-            <tbody id="roomTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Empty State Guide (Shown before CSV is loaded) -->
-    <div id="emptyStateGuide" class="bg-white rounded-2xl border border-slate-200 p-8 text-center max-w-2xl mx-auto">
-      <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      </div>
-      <h3 class="text-base font-bold text-slate-900">Ready to Draft Student Schedules</h3>
-      <p class="text-sm text-slate-500 mt-1">
-        Upload your student selections CSV file above, switch to <strong>Paste Data</strong> to copy-paste directly from Excel/Google Sheets, or click <strong>"Load Sample Data"</strong> to test immediately.
-      </p>
-      <div class="mt-4 text-left bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-1.5">
-        <p class="font-semibold text-slate-800">How the Snake Draft works:</p>
-        <ul class="list-disc pl-5 space-y-1">
-          <li><strong>No automatic sweeps:</strong> Students pick 1 topic per session round. Session 1 goes <code class="text-indigo-700 font-semibold">1 → N</code>, Session 2 reverses <code class="text-indigo-700 font-semibold">N → 1</code>, and Session 3+ prioritizes students with lower cumulative preference scores.</li>
-          <li><strong>Individual Cap Enforcement:</strong> Each presenter/topic can have its own custom cap. Once a topic reaches its cap in a session, the draft automatically checks the student's next ranked choice.</li>
-          <li><strong>No Excluded Choices:</strong> Topics with fewer registrants are prioritized when placing remaining choices so every presenter gets a balanced group.</li>
-        </ul>
-      </div>
-    </div>
-
   </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-400">
+    College &amp; Career Fair Snake Draft Scheduler • Runs 100% locally in your browser
+  </footer>
 
   <script>
     /**
-     * Global Application State
+     * Application State
      */
     const state = {
       rawHeaders: [],
@@ -390,76 +328,91 @@
       firstNameCol: '',
       lastNameCol: '',
       choiceCols: [],
-      sessionAvailability: null, // Optional Map<topicNameLower, Set<sessionIndex>>
-      topicCaps: new Map(),      // Map<topicName, number> individual cap per presenter/topic
-      students: [],              // Processed student objects
-      scheduledResults: [],      // Final assigned student schedules
-      roomStats: [],             // Per-topic enrollment across sessions
+      allTopics: [],
+      topicDemandCounts: new Map(),   // Map<topicName, totalStudentRequests>
+      topicCaps: new Map(),           // Map<topicName, customCap>
+      sessionAvailability: new Map(), // Map<normalizedTopic, Set<sessionIdx>>
       sessionLabels: ['Session 1', 'Session 2', 'Session 3'],
-      lotterySeedMap: new Map()  // Preserves lottery numbers across cap tweaks unless re-rolled
+      scheduledStudents: [],
+      occupancyMap: new Map(),        // Map<topicName, number[]>
+      savedLotterySeeds: new Map()    // Map<studentKey, number>
     };
 
     /**
-     * Cached DOM Elements
+     * DOM References
      */
     const el = {
-      btnModeUpload: document.getElementById('btnModeUpload'),
-      btnModePaste: document.getElementById('btnModePaste'),
-      uploadModePanel: document.getElementById('uploadModePanel'),
-      pasteModePanel: document.getElementById('pasteModePanel'),
-      csvPasteArea: document.getElementById('csvPasteArea'),
-      btnLoadPasted: document.getElementById('btnLoadPasted'),
-      csvFileInput: document.getElementById('csvFileInput'),
+      tabUploadMode: document.getElementById('tabUploadMode'),
+      tabPasteMode: document.getElementById('tabPasteMode'),
+      panelUploadMode: document.getElementById('panelUploadMode'),
+      panelPasteMode: document.getElementById('panelPasteMode'),
       dropZone: document.getElementById('dropZone'),
-      fileStatusBadge: document.getElementById('fileStatusBadge'),
+      csvFileInput: document.getElementById('csvFileInput'),
+      uploadedFileName: document.getElementById('uploadedFileName'),
+      csvPasteArea: document.getElementById('csvPasteArea'),
+      btnParsePasted: document.getElementById('btnParsePasted'),
       columnMappingPanel: document.getElementById('columnMappingPanel'),
       detectedCounts: document.getElementById('detectedCounts'),
+      choiceColumnsList: document.getElementById('choiceColumnsList'),
+      detectedTopicsBadge: document.getElementById('detectedTopicsBadge'),
       mapFirstName: document.getElementById('mapFirstName'),
       mapLastName: document.getElementById('mapLastName'),
-      choiceColumnsList: document.getElementById('choiceColumnsList'),
-      sessionCsvInput: document.getElementById('sessionCsvInput'),
-      btnClearSessionCsv: document.getElementById('btnClearSessionCsv'),
-      sessionCsvStatus: document.getElementById('sessionCsvStatus'),
+      sessionScheduleInput: document.getElementById('sessionScheduleInput'),
+      sessionScheduleStatus: document.getElementById('sessionScheduleStatus'),
       roomCapInput: document.getElementById('roomCapInput'),
-      btnApplyDefaultCap: document.getElementById('btnApplyDefaultCap'),
       numSessionsInput: document.getElementById('numSessionsInput'),
-      customCapsSection: document.getElementById('customCapsSection'),
-      customCapsGrid: document.getElementById('customCapsGrid'),
-      totalCapacityBadge: document.getElementById('totalCapacityBadge'),
-      btnToggleCapsGrid: document.getElementById('btnToggleCapsGrid'),
       chkRandomizeOrder: document.getElementById('chkRandomizeOrder'),
       chkSatisfactionRound3: document.getElementById('chkSatisfactionRound3'),
       chkBalanceEmptyRooms: document.getElementById('chkBalanceEmptyRooms'),
+      chkStrictChoicesOnly: document.getElementById('chkStrictChoicesOnly'),
       btnLoadSample: document.getElementById('btnLoadSample'),
-      btnGenerate: document.getElementById('btnGenerate'),
-      btnReroll: document.getElementById('btnReroll'),
+      btnRunDraft: document.getElementById('btnRunDraft'),
+      btnReshuffleDraft: document.getElementById('btnReshuffleDraft'),
       btnDownloadCsv: document.getElementById('btnDownloadCsv'),
-      resultsContainer: document.getElementById('resultsContainer'),
-      emptyStateGuide: document.getElementById('emptyStateGuide'),
-      kpiTotalStudents: document.getElementById('kpiTotalStudents'),
-      kpiRoomCapNote: document.getElementById('kpiRoomCapNote'),
-      kpiFirstChoicePct: document.getElementById('kpiFirstChoicePct'),
-      kpiTopThreePct: document.getElementById('kpiTopThreePct'),
-      kpiAvgRank: document.getElementById('kpiAvgRank'),
-      kpiActiveSessions: document.getElementById('kpiActiveSessions'),
-      tabStudents: document.getElementById('tabStudents'),
-      tabRooms: document.getElementById('tabRooms'),
-      panelStudents: document.getElementById('panelStudents'),
-      panelRooms: document.getElementById('panelRooms'),
-      studentControls: document.getElementById('studentControls'),
-      searchInput: document.getElementById('searchInput'),
-      sortSelect: document.getElementById('sortSelect'),
+      topicCapsSection: document.getElementById('topicCapsSection'),
+      categoryCapTotalCount: document.getElementById('categoryCapTotalCount'),
+      searchCategoryCapInput: document.getElementById('searchCategoryCapInput'),
+      btnApplyDefaultCapAll: document.getElementById('btnApplyDefaultCapAll'),
+      topicCapsGrid: document.getElementById('topicCapsGrid'),
+      resultsSection: document.getElementById('resultsSection'),
+      statTotalStudents: document.getElementById('statTotalStudents'),
+      statAvgRank: document.getElementById('statAvgRank'),
+      statGotFirstChoice: document.getElementById('statGotFirstChoice'),
+      statActiveTopics: document.getElementById('statActiveTopics'),
+      viewTabStudents: document.getElementById('viewTabStudents'),
+      viewTabRooms: document.getElementById('viewTabRooms'),
+      tabRoomsCount: document.getElementById('tabRoomsCount'),
+      searchScheduleInput: document.getElementById('searchScheduleInput'),
+      studentSchedulesPanel: document.getElementById('studentSchedulesPanel'),
       studentTableHead: document.getElementById('studentTableHead'),
       studentTableBody: document.getElementById('studentTableBody'),
+      roomOccupancyPanel: document.getElementById('roomOccupancyPanel'),
       roomTableHead: document.getElementById('roomTableHead'),
       roomTableBody: document.getElementById('roomTableBody'),
       toastBanner: document.getElementById('toastBanner'),
-      toastContent: document.getElementById('toastContent'),
-      toastMessage: document.getElementById('toastMessage')
+      toastContent: document.getElementById('toastContent')
     };
 
     /**
-     * HTML Escaping Utility
+     * Utility: Display non-blocking status banner
+     */
+    function showToast(message, type = 'info') {
+      const styles = {
+        info: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        warning: 'bg-amber-50 text-amber-800 border-amber-200',
+        error: 'bg-rose-50 text-rose-800 border-rose-200'
+      };
+      el.toastContent.className = `rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between shadow-xs border ${styles[type] || styles.info}`;
+      el.toastContent.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" onclick="document.getElementById('toastBanner').classList.add('hidden')" class="ml-4 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      `;
+      el.toastBanner.classList.remove('hidden');
+    }
+
+    /**
+     * Utility: Escape HTML entities safely
      */
     function escapeHtml(str) {
       return String(str ?? '')
@@ -471,87 +424,110 @@
     }
 
     /**
-     * Toast Notification Helper (Replaces alert())
+     * Robust RFC-4180 CSV & TSV Parser
      */
-    function showToast(message, type = 'info') {
-      el.toastBanner.classList.remove('hidden');
-      el.toastMessage.textContent = message;
-      el.toastContent.className = 'p-3.5 rounded-xl border text-sm flex items-center justify-between gap-3 shadow-sm ';
-      if (type === 'error') {
-        el.toastContent.className += 'bg-rose-50 border-rose-200 text-rose-800';
-      } else if (type === 'success') {
-        el.toastContent.className += 'bg-emerald-50 border-emerald-200 text-emerald-800';
-      } else {
-        el.toastContent.className += 'bg-indigo-50 border-indigo-200 text-indigo-800';
-      }
-    }
+    function parseCSVText(text) {
+      const cleanText = String(text || '').replace(/^\uFEFF/, '').trim();
+      if (!cleanText) return [];
 
-    function hideToast() {
-      el.toastBanner.classList.add('hidden');
-    }
-
-    /**
-     * Delimited Text Parser (Supports CSV commas and Excel/Sheets TSV tabs)
-     */
-    function parseDelimitedText(text) {
-      const cleanedText = text.replace(/^\uFEFF/, ''); // Strip UTF-8 BOM if present
-      const firstLine = cleanedText.split(/\r?\n/)[0] || '';
+      const firstLine = cleanText.split(/\r?\n/)[0] || '';
       const tabCount = (firstLine.match(/\t/g) || []).length;
       const commaCount = (firstLine.match(/,/g) || []).length;
       const delimiter = tabCount > commaCount ? '\t' : ',';
 
       const rows = [];
       let currentRow = [];
-      let currentField = '';
+      let currentVal = '';
       let inQuotes = false;
 
-      for (let i = 0; i < cleanedText.length; i++) {
-        const char = cleanedText[i];
-        const nextChar = cleanedText[i + 1];
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const nextCh = cleanText[i + 1];
 
         if (inQuotes) {
-          if (char === '"' && nextChar === '"') {
-            currentField += '"';
+          if (ch === '"' && nextCh === '"') {
+            currentVal += '"';
             i++;
-          } else if (char === '"') {
+          } else if (ch === '"') {
             inQuotes = false;
           } else {
-            currentField += char;
+            currentVal += ch;
           }
         } else {
-          if (char === '"') {
+          if (ch === '"') {
             inQuotes = true;
-          } else if (char === delimiter) {
-            currentRow.push(currentField.trim());
-            currentField = '';
-          } else if (char === '\r' && nextChar === '\n') {
-            currentRow.push(currentField.trim());
+          } else if (ch === delimiter) {
+            currentRow.push(currentVal.trim());
+            currentVal = '';
+          } else if (ch === '\r' && nextCh === '\n') {
+            currentRow.push(currentVal.trim());
             rows.push(currentRow);
             currentRow = [];
-            currentField = '';
+            currentVal = '';
             i++;
-          } else if (char === '\n' || char === '\r') {
-            currentRow.push(currentField.trim());
+          } else if (ch === '\n' || ch === '\r') {
+            currentRow.push(currentVal.trim());
             rows.push(currentRow);
             currentRow = [];
-            currentField = '';
+            currentVal = '';
           } else {
-            currentField += char;
+            currentVal += ch;
           }
         }
       }
 
-      if (currentField.length > 0 || currentRow.length > 0) {
-        currentRow.push(currentField.trim());
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
         rows.push(currentRow);
       }
 
-      // Filter out completely empty rows
       return rows.filter(r => r.some(cell => cell !== ''));
     }
 
     /**
+     * Parse numeric or word-based rank strings ("First Choice", "1st Choice", "Second", "3", etc.)
+     */
+    function parseRankValue(str) {
+      const s = String(str || '').trim().toLowerCase();
+      if (!s) return null;
+
+      const wordRanks = {
+        first: 1, one: 1,
+        second: 2, two: 2,
+        third: 3, three: 3,
+        fourth: 4, four: 4,
+        fifth: 5, five: 5,
+        sixth: 6, six: 6,
+        seventh: 7, seven: 7,
+        eighth: 8, eight: 8,
+        ninth: 9, nine: 9,
+        tenth: 10, ten: 10,
+        eleventh: 11, eleven: 11,
+        twelfth: 12, twelve: 12,
+        thirteenth: 13, thirteen: 13,
+        fourteenth: 14, fourteen: 14,
+        fifteenth: 15, fifteen: 15
+      };
+
+      for (const [word, num] of Object.entries(wordRanks)) {
+        if (new RegExp(`\\b${word}\\b`, 'i').test(s)) {
+          return num;
+        }
+      }
+
+      const numMatch = s.match(/\b(\d+)(?:st|nd|rd|th)?\b/);
+      if (numMatch) {
+        return parseInt(numMatch[1], 10);
+      }
+      return null;
+    }
+
+    /**
      * Auto-Detect Columns from Header Row
+     * Handles:
+     *   - Multi-column Google Forms exports ("Select ONE of the following", "Select ONE of the following.1", ...)
+     *   - Standard ranked columns ("Choice 1", "Choice 2", ..., "Choice N")
+     *   - Google Forms grid columns ("Question [Category Name]" with rank words inside cells)
      */
     function detectColumns(headers) {
       let firstIdx = headers.findIndex(h => /first\s*name|fname|given\s*name/i.test(h));
@@ -560,322 +536,399 @@
       if (firstIdx === -1) firstIdx = 0;
       if (lastIdx === -1) lastIdx = headers.length > 1 ? 1 : 0;
 
-      const choiceCols = headers.filter((h, idx) => {
-        if (idx === firstIdx || idx === lastIdx) return false;
-        if (/timestamp|email|grade|id|student\s*id/i.test(h)) return false;
-        return true;
+      // Store column indices directly so duplicate header names (if any) never collide
+      const nonMetadataIndices = [];
+      const bracketedCols = [];
+      const selectOneIndices = [];
+
+      headers.forEach((h, idx) => {
+        if (idx === firstIdx || idx === lastIdx) return;
+        const cleanH = h.trim();
+        if (/^(timestamp|email(\s*address)?|grade(\s*level)?|id|student\s*id|score|total\s*score|period|homeroom|advisor)$/i.test(cleanH)) return;
+
+        nonMetadataIndices.push(idx);
+
+        if (/^select\s+one\s+of\s+the\s+following/i.test(cleanH)) {
+          selectOneIndices.push(idx);
+        }
+
+        const bracketMatch = cleanH.match(/\[([^\]]+)\]/);
+        if (bracketMatch) {
+          const inside = bracketMatch[1].trim();
+          const rankOrder = parseRankValue(inside);
+          bracketedCols.push({ idx, header: cleanH, inside, rankOrder });
+        }
       });
+
+      let choiceIndices = [];
+      const bracketsAreRanks = bracketedCols.length > 0 && bracketedCols.every(b => b.rankOrder !== null);
+
+      if (selectOneIndices.length > 0) {
+        // Multi-column "Select ONE of the following" export (e.g., 40 columns across 5 rank blocks)
+        choiceIndices = selectOneIndices;
+      } else if (bracketsAreRanks) {
+        choiceIndices = bracketedCols
+          .sort((a, b) => a.rankOrder - b.rankOrder)
+          .map(item => item.idx);
+      } else if (bracketedCols.length > 0) {
+        choiceIndices = bracketedCols.map(item => item.idx);
+      } else {
+        choiceIndices = nonMetadataIndices;
+      }
 
       state.firstNameCol = headers[firstIdx];
       state.lastNameCol = headers[lastIdx];
-      state.choiceCols = choiceCols;
+      state.choiceCols = choiceIndices;
 
-      el.mapFirstName.innerHTML = headers.map(h => `<option value="${escapeHtml(h)}" ${h === state.firstNameCol ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
-      el.mapLastName.innerHTML = headers.map(h => `<option value="${escapeHtml(h)}" ${h === state.lastNameCol ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
-      el.choiceColumnsList.textContent = choiceCols.length > 0
-        ? `${choiceCols.length} choices (${choiceCols.slice(0, 3).join(', ')}${choiceCols.length > 3 ? '...' : ''})`
-        : 'None detected';
-      el.detectedCounts.textContent = `${state.rawRows.length} Students Found`;
+      el.mapFirstName.innerHTML = headers.map((h, idx) => `<option value="${escapeHtml(h)}" ${idx === firstIdx ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
+      el.mapLastName.innerHTML = headers.map((h, idx) => `<option value="${escapeHtml(h)}" ${idx === lastIdx ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('');
+      el.choiceColumnsList.textContent = `${choiceIndices.length} Choice Columns`;
+      el.detectedCounts.textContent = `${state.rawRows.length} Students`;
       el.columnMappingPanel.classList.remove('hidden');
     }
 
     /**
-     * Load Parsed CSV/TSV Text into State
+     * Load Student CSV Content into State & Run Initial Draft
      */
-    function loadStudentCsvText(csvText, sourceLabel) {
+    function loadStudentCSVData(csvText, sourceLabel = 'CSV') {
       try {
-        const rows = parseDelimitedText(csvText);
-        if (rows.length < 2) {
-          showToast('Please include a header row and at least one student row.', 'error');
+        const parsed = parseCSVText(csvText);
+        if (parsed.length < 2) {
+          showToast('The CSV must contain a header row and at least one student row.', 'error');
           return;
         }
-        state.rawHeaders = rows[0];
-        state.rawRows = rows.slice(1);
-        state.lotterySeedMap.clear();
+
+        state.rawHeaders = parsed[0];
+        state.rawRows = parsed.slice(1);
         state.topicCaps.clear();
+        state.savedLotterySeeds.clear();
 
         detectColumns(state.rawHeaders);
-        el.fileStatusBadge.textContent = `${sourceLabel} (${state.rawRows.length} rows)`;
-        el.fileStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
-        hideToast();
+
+        el.btnRunDraft.disabled = false;
+        el.btnReshuffleDraft.disabled = false;
+
         runSnakeDraft(true);
+        showToast(`Loaded ${state.rawRows.length} students across ${state.choiceCols.length} columns and detected ${state.allTopics.length} unique categories from ${sourceLabel}.`, 'success');
       } catch (err) {
         console.error(err);
-        showToast('Failed to parse data. Please verify it is formatted as CSV or spreadsheet rows.', 'error');
+        showToast(`Error parsing CSV: ${err.message}`, 'error');
       }
     }
 
     /**
-     * Optional Availability CSV Upload (Maps topic name -> valid session indices 0..5)
+     * Optional Session Availability CSV Parser
      */
-    function loadSessionsCsvText(csvText, fileNameLabel) {
+    function loadSessionScheduleCSV(csvText) {
       try {
-        const rows = parseDelimitedText(csvText);
-        if (rows.length < 2) return;
-        const headers = rows[0];
-        const sessionCol = headers.findIndex(h => /session|period|block/i.test(h));
-        const careerCol = headers.findIndex(h => /career|topic|session|title/i.test(h));
-        const orgCol = headers.findIndex(h => /org|business|company/i.test(h));
-
-        if (sessionCol === -1 || (careerCol === -1 && orgCol === -1)) {
-          showToast('Availability CSV needs "Session" (or "Period") and "Career / Topic" columns.', 'error');
+        const parsed = parseCSVText(csvText);
+        if (parsed.length < 2) {
+          showToast('Session schedule CSV appears empty.', 'warning');
           return;
         }
 
-        const availability = new Map();
-        rows.slice(1).forEach(r => {
-          const sRaw = (r[sessionCol] || '').toLowerCase();
-          let sIdx = -1;
-          if (sRaw.includes('1')) sIdx = 0;
-          else if (sRaw.includes('2')) sIdx = 1;
-          else if (sRaw.includes('3')) sIdx = 2;
-          else if (sRaw.includes('4')) sIdx = 3;
-          else if (sRaw.includes('5')) sIdx = 4;
-          else if (sRaw.includes('6')) sIdx = 5;
+        const headers = parsed[0];
+        const rows = parsed.slice(1);
+        const topicCol = headers.findIndex(h => /career|topic|session|title|category/i.test(h));
+        const periodCol = headers.findIndex(h => /period|session\s*#|block|time/i.test(h));
 
-          if (sIdx !== -1) {
-            const keys = [];
-            if (careerCol !== -1 && r[careerCol]) keys.push(r[careerCol].trim().toLowerCase());
-            if (orgCol !== -1 && r[orgCol]) keys.push(r[orgCol].trim().toLowerCase());
-            if (careerCol !== -1 && orgCol !== -1 && r[careerCol] && r[orgCol]) {
-              keys.push(`${r[careerCol].trim()} (${r[orgCol].trim()})`.toLowerCase());
-              keys.push(`${r[careerCol].trim()} - ${r[orgCol].trim()}`.toLowerCase());
-            }
-            keys.forEach(k => {
-              if (!availability.has(k)) availability.set(k, new Set());
-              availability.get(k).add(sIdx);
+        if (topicCol === -1 || periodCol === -1) {
+          showToast('Could not find Career/Topic and Period/Session columns in schedule CSV.', 'warning');
+          return;
+        }
+
+        const availMap = new Map();
+        rows.forEach(r => {
+          const topic = (r[topicCol] || '').trim().toLowerCase();
+          const pStr = (r[periodCol] || '').trim();
+          if (!topic || !pStr) return;
+
+          if (!availMap.has(topic)) availMap.set(topic, new Set());
+          const nums = pStr.match(/\d+/g);
+          if (nums) {
+            nums.forEach(n => {
+              const idx = parseInt(n, 10) - 1;
+              if (idx >= 0 && idx < 6) availMap.get(topic).add(idx);
             });
           }
         });
 
-        state.sessionAvailability = availability;
-        el.sessionCsvStatus.textContent = `Loaded session availability rules from "${fileNameLabel}" (${availability.size} mapped entries).`;
-        el.sessionCsvStatus.classList.remove('hidden');
-        el.btnClearSessionCsv.classList.remove('hidden');
+        state.sessionAvailability = availMap;
+        el.sessionScheduleStatus.textContent = `${availMap.size} topic schedules mapped`;
+        el.sessionScheduleStatus.className = 'text-xs font-semibold text-emerald-600';
+
         if (state.rawRows.length > 0) runSnakeDraft(false);
+        showToast(`Mapped session availability for ${availMap.size} topics.`, 'success');
       } catch (err) {
         console.error(err);
-        showToast('Could not parse session availability CSV.', 'error');
+        showToast('Failed to parse session schedule CSV.', 'error');
       }
     }
 
     /**
-     * Render Individual Session / Topic Cap Controls
+     * Get Room Cap for a Specific Topic
      */
-    function renderCustomCapsEditor(allTopics, defaultCap) {
-      if (allTopics.length === 0) {
-        el.customCapsSection.classList.add('hidden');
+    function getTopicCap(topic) {
+      const defaultCap = Math.max(1, parseInt(el.roomCapInput.value, 10) || 25);
+      return state.topicCaps.has(topic) ? state.topicCaps.get(topic) : defaultCap;
+    }
+
+    /**
+     * Check if a topic is allowed in a specific session index (0-based)
+     */
+    function isTopicAllowedInSession(topic, sessionIdx) {
+      if (state.sessionAvailability.size === 0) return true;
+      const key = topic.trim().toLowerCase();
+      if (!state.sessionAvailability.has(key)) return true;
+      return state.sessionAvailability.get(key).has(sessionIdx);
+    }
+
+    /**
+     * Render Individual Category / Topic Room Cap Inputs (Step 3)
+     */
+    function renderTopicCapsEditor() {
+      if (state.allTopics.length === 0) {
+        el.topicCapsSection.classList.add('hidden');
         return;
       }
 
-      el.customCapsSection.classList.remove('hidden');
-      let totalSeatsPerSession = 0;
+      el.topicCapsSection.classList.remove('hidden');
+      el.categoryCapTotalCount.textContent = state.allTopics.length;
+      el.detectedTopicsBadge.textContent = `${state.allTopics.length} Unique Types`;
+      el.tabRoomsCount.textContent = state.allTopics.length;
 
-      el.customCapsGrid.innerHTML = allTopics.map(topic => {
-        const currentCap = state.topicCaps.has(topic) ? state.topicCaps.get(topic) : defaultCap;
-        state.topicCaps.set(topic, currentCap);
-        totalSeatsPerSession += currentCap;
+      const filterTerm = (el.searchCategoryCapInput.value || '').trim().toLowerCase();
+      const filteredTopics = state.allTopics.filter(t => t.toLowerCase().includes(filterTerm));
 
+      el.topicCapsGrid.innerHTML = filteredTopics.map(topic => {
+        const capVal = getTopicCap(topic);
+        const demand = state.topicDemandCounts.get(topic) || 0;
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
-            <span class="text-xs font-medium text-slate-800 truncate" title="${escapeHtml(topic)}">${escapeHtml(topic)}</span>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <label class="text-[11px] text-slate-500">Cap:</label>
-              <input
-                type="number"
-                min="1"
-                max="500"
-                value="${currentCap}"
-                data-topic="${escapeHtml(topic)}"
-                class="topic-cap-input w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-slate-900 text-right focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-              />
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-medium text-slate-800 truncate" title="${escapeHtml(topic)}">${escapeHtml(topic)}</div>
+              <div class="text-[10px] text-slate-400">${demand} student request${demand === 1 ? '' : 's'}</div>
             </div>
+            <input
+              type="number"
+              min="1"
+              max="500"
+              value="${capVal}"
+              data-topic="${escapeHtml(topic)}"
+              class="topic-cap-input w-16 shrink-0 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
           </div>
         `;
       }).join('');
 
-      el.totalCapacityBadge.textContent = `Total Seats / Session: ${totalSeatsPerSession}`;
-
-      document.querySelectorAll('.topic-cap-input').forEach(input => {
-        input.addEventListener('change', (e) => {
-          const topicName = e.target.getAttribute('data-topic');
-          const val = Math.max(1, parseInt(e.target.value, 10) || defaultCap);
+      document.querySelectorAll('.topic-cap-input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const t = e.target.getAttribute('data-topic');
+          const val = Math.max(1, parseInt(e.target.value, 10) || 1);
           e.target.value = val;
-          state.topicCaps.set(topicName, val);
+          state.topicCaps.set(t, val);
           runSnakeDraft(false);
         });
       });
     }
 
     /**
-     * Core Snake Draft Algorithm
-     * - Assigns 1 session round at a time (up to 6 sessions)
-     * - Reverses pick order on alternating rounds (Snake Draft)
-     * - Uses cumulative rank tie-breaker in Session 3+
-     * - Enforces custom per-topic caps and prevents duplicate sessions per student
+     * Core Snake Draft Scheduling Algorithm
      */
-    function runSnakeDraft(rerollLottery = false) {
-      if (state.rawRows.length === 0) {
-        showToast('Please upload or paste student selection data first (or click "Load Sample Data").', 'error');
-        return;
-      }
+    function runSnakeDraft(reshuffleLottery = false) {
+      if (state.rawRows.length === 0) return;
+
+      const firstColIdx = state.rawHeaders.indexOf(state.firstNameCol);
+      const lastColIdx = state.rawHeaders.indexOf(state.lastNameCol);
+      const choiceIndices = state.choiceCols.filter(idx => idx >= 0 && idx < state.rawHeaders.length);
 
       const defaultCap = Math.max(1, parseInt(el.roomCapInput.value, 10) || 25);
       const numSessions = Math.max(2, Math.min(6, parseInt(el.numSessionsInput.value, 10) || 3));
       const useRandomOrder = el.chkRandomizeOrder.checked;
       const useSatisfactionTieBreaker = el.chkSatisfactionRound3.checked;
       const balanceEmptyRooms = el.chkBalanceEmptyRooms.checked;
+      const strictChoicesOnly = el.chkStrictChoicesOnly.checked;
 
       state.sessionLabels = Array.from({ length: numSessions }, (_, i) => `Session ${i + 1}`);
 
-      const firstColIdx = state.rawHeaders.indexOf(el.mapFirstName.value);
-      const lastColIdx = state.rawHeaders.indexOf(el.mapLastName.value);
-      const choiceIndices = state.choiceCols.map(c => state.rawHeaders.indexOf(c)).filter(i => i !== -1);
+      // 1. Pre-scan choice columns to distinguish Category-per-Column matrix vs Value-in-Cell columns
+      const allTopicsSet = new Set();
+      const demandCounts = new Map();
+      let rankInCellHits = 0;
+      let totalNonEmptyChoiceCells = 0;
 
-      if (choiceIndices.length === 0) {
-        showToast('No choice columns were found in the CSV.', 'error');
-        return;
+      state.rawRows.forEach(row => {
+        choiceIndices.forEach(ci => {
+          const val = (row[ci] || '').trim();
+          if (val) {
+            totalNonEmptyChoiceCells++;
+            if (parseRankValue(val) !== null && val.length <= 24) {
+              rankInCellHits++;
+            }
+          }
+        });
+      });
+
+      const isTopicPerColumnMatrix = totalNonEmptyChoiceCells > 0 && (rankInCellHits / totalNonEmptyChoiceCells) > 0.4;
+
+      if (isTopicPerColumnMatrix) {
+        choiceIndices.forEach(ci => {
+          const rawHeader = state.rawHeaders[ci] || '';
+          const bracketMatch = rawHeader.match(/\[([^\]]+)\]/);
+          const cleanTopic = bracketMatch ? bracketMatch[1].trim() : rawHeader.trim();
+          if (cleanTopic) allTopicsSet.add(cleanTopic);
+        });
       }
 
-      // 1. Parse student records and gather unique topics
-      const allTopicsSet = new Set();
+      // 2. Parse each student's ordered choices across all choice columns
       const students = state.rawRows.map((row, idx) => {
-        const firstName = (row[firstColIdx] || '').trim() || `Student`;
+        const firstName = (row[firstColIdx] || '').trim() || 'Student';
         const lastName = (row[lastColIdx] || '').trim() || `#${idx + 1}`;
-        const rawChoices = choiceIndices.map(ci => (row[ci] || '').trim()).filter(Boolean);
+        const studentKey = `${lastName}__${firstName}__${idx}`;
 
-        // Deduplicate student's ranked preferences while preserving order
-        const seen = new Set();
+        let rawChoices = [];
+        if (isTopicPerColumnMatrix) {
+          const rankedEntries = [];
+          choiceIndices.forEach(ci => {
+            const cellVal = (row[ci] || '').trim();
+            if (!cellVal) return;
+            const parsedRank = parseRankValue(cellVal);
+            const rankNum = parsedRank !== null ? parsedRank : 999;
+            const rawHeader = state.rawHeaders[ci] || '';
+            const bracketMatch = rawHeader.match(/\[([^\]]+)\]/);
+            const cleanTopic = bracketMatch ? bracketMatch[1].trim() : rawHeader.trim();
+            if (cleanTopic) {
+              rankedEntries.push({ topic: cleanTopic, rank: rankNum });
+            }
+          });
+          rankedEntries.sort((a, b) => a.rank - b.rank);
+          rawChoices = rankedEntries.map(e => e.topic);
+        } else {
+          // Scans all 40 "Select ONE of the following" columns left-to-right (Choice 1 -> Choice 5)
+          choiceIndices.forEach(ci => {
+            const cellVal = (row[ci] || '').trim();
+            if (!cellVal) return;
+            if (cellVal.includes(';')) {
+              cellVal.split(';').map(s => s.trim()).filter(Boolean).forEach(part => rawChoices.push(part));
+            } else {
+              rawChoices.push(cellVal);
+            }
+          });
+        }
+
+        // Preserve exact string variants (e.g., all 87 unique items) while preventing duplicate assignments in a single student's schedule
+        const seenExact = new Set();
         const choices = [];
-        rawChoices.forEach(c => {
-          const key = c.toLowerCase();
-          if (!seen.has(key)) {
-            seen.add(key);
-            choices.push(c);
-            allTopicsSet.add(c);
+        rawChoices.forEach(topic => {
+          allTopicsSet.add(topic);
+          if (!seenExact.has(topic)) {
+            seenExact.add(topic);
+            choices.push(topic);
+            demandCounts.set(topic, (demandCounts.get(topic) || 0) + 1);
           }
         });
 
-        const studentKey = `${idx}_${firstName}_${lastName}`;
-        if (rerollLottery || !state.lotterySeedMap.has(studentKey)) {
-          state.lotterySeedMap.set(studentKey, Math.random());
+        let lotterySeed;
+        if (!reshuffleLottery && state.savedLotterySeeds.has(studentKey)) {
+          lotterySeed = state.savedLotterySeeds.get(studentKey);
+        } else {
+          lotterySeed = useRandomOrder ? Math.random() : idx;
+          state.savedLotterySeeds.set(studentKey, lotterySeed);
         }
 
         return {
           id: idx,
-          studentKey,
           firstName,
           lastName,
           choices,
-          randomSeed: state.lotterySeedMap.get(studentKey),
-          lotteryNumber: idx + 1,
+          lotterySeed,
           assignments: Array(numSessions).fill(null)
         };
       });
 
       const allTopics = Array.from(allTopicsSet).sort((a, b) => a.localeCompare(b));
-      renderCustomCapsEditor(allTopics, defaultCap);
+      state.allTopics = allTopics;
+      state.topicDemandCounts = demandCounts;
 
-      // 2. Establish Initial Draft Order
-      let draftPool = [...students];
-      if (useRandomOrder) {
-        draftPool.sort((a, b) => a.randomSeed - b.randomSeed);
-      }
-      draftPool.forEach((st, idx) => {
-        st.lotteryNumber = idx + 1;
+      // Ensure every one of the 87 topics has a room cap entry
+      allTopics.forEach(t => {
+        if (!state.topicCaps.has(t)) state.topicCaps.set(t, defaultCap);
       });
 
-      // 3. Initialize Session Occupancy Tracker: Map<topicName, number[]>
+      // Initialize occupancy tracker: Map<topic, Array<countPerSession>>
       const occupancy = new Map();
-      allTopics.forEach(topic => {
-        occupancy.set(topic, Array(numSessions).fill(0));
-      });
-
-      const getTopicCap = (topic) => state.topicCaps.get(topic) || defaultCap;
-
-      const isTopicAllowedInSession = (topic, sessionIdx) => {
-        if (!state.sessionAvailability) return true;
-        const lower = topic.toLowerCase();
-        if (state.sessionAvailability.has(lower)) {
-          return state.sessionAvailability.get(lower).has(sessionIdx);
-        }
-        for (const [k, allowedSet] of state.sessionAvailability.entries()) {
-          if (lower.includes(k) || k.includes(lower)) {
-            return allowedSet.has(sessionIdx);
-          }
-        }
-        return true;
-      };
+      allTopics.forEach(t => occupancy.set(t, Array(numSessions).fill(0)));
 
       const hasSeatAvailable = (topic, sessionIdx) => {
-        const counts = occupancy.get(topic);
-        if (!counts) return false;
-        return counts[sessionIdx] < getTopicCap(topic) && isTopicAllowedInSession(topic, sessionIdx);
+        if (!isTopicAllowedInSession(topic, sessionIdx)) return false;
+        return occupancy.get(topic)[sessionIdx] < getTopicCap(topic);
       };
 
-      // 4. Execute Snake Draft Rounds (One Round per Session, up to 6 Sessions)
-      for (let round = 0; round < numSessions; round++) {
-        let roundOrder = [...draftPool];
+      // Sort base student order by lottery seed
+      const baseOrder = [...students].sort((a, b) => a.lotterySeed - b.lotterySeed);
 
-        if (round % 2 === 1) {
-          // Odd-indexed rounds (Session 2, 4, 6): Reverse Snake Order (N -> 1)
-          roundOrder.reverse();
-          if (round >= 3 && useSatisfactionTieBreaker) {
-            roundOrder.sort((a, b) => {
-              const scoreA = a.assignments.slice(0, round).reduce((acc, item) => acc + (item ? item.rank : 10), 0);
-              const scoreB = b.assignments.slice(0, round).reduce((acc, item) => acc + (item ? item.rank : 10), 0);
-              if (scoreB !== scoreA) return scoreB - scoreA;
-              return b.lotteryNumber - a.lotteryNumber;
-            });
-          }
-        } else if (round >= 2 && useSatisfactionTieBreaker) {
-          // Even-indexed rounds (Session 3, 5): Sort by highest cumulative rank score first
-          roundOrder.sort((a, b) => {
-            const scoreA = a.assignments.slice(0, round).reduce((acc, item) => acc + (item ? item.rank : 10), 0);
-            const scoreB = b.assignments.slice(0, round).reduce((acc, item) => acc + (item ? item.rank : 10), 0);
+      // 3. Execute Snake Draft Round by Round (Session 1 -> Session N)
+      for (let round = 0; round < numSessions; round++) {
+        let roundOrder;
+        if (round === 0) {
+          roundOrder = [...baseOrder];
+        } else if (round === 1) {
+          roundOrder = [...baseOrder].reverse();
+        } else if (useSatisfactionTieBreaker) {
+          // Prioritize students with higher (worse) cumulative rank scores so far
+          roundOrder = [...baseOrder].sort((a, b) => {
+            const scoreA = a.assignments.slice(0, round).reduce((sum, item) => sum + (item ? item.rank : 15), 0);
+            const scoreB = b.assignments.slice(0, round).reduce((sum, item) => sum + (item ? item.rank : 15), 0);
             if (scoreB !== scoreA) return scoreB - scoreA;
-            return a.lotteryNumber - b.lotteryNumber;
+            return round % 2 === 0 ? a.lotterySeed - b.lotterySeed : b.lotterySeed - a.lotterySeed;
           });
+        } else {
+          roundOrder = round % 2 === 0 ? [...baseOrder] : [...baseOrder].reverse();
         }
 
-        // Assign each student in the current round's snake order
         for (const student of roundOrder) {
           const alreadyAssignedTopics = new Set(
-            student.assignments.filter(Boolean).map(a => a.topic.toLowerCase())
+            student.assignments.filter(Boolean).map(a => a.topic)
           );
+
+          // Find all student-ranked choices that are not yet taken and have seats open in this session
+          const candidates = [];
+          student.choices.forEach((topic, choiceIdx) => {
+            if (!alreadyAssignedTopics.has(topic) && hasSeatAvailable(topic, round)) {
+              candidates.push({ topic, rank: choiceIdx + 1 });
+            }
+          });
 
           let chosenTopic = null;
           let chosenRank = null;
 
-          // Build candidate list from student's ranked preferences
-          const candidates = [];
-          student.choices.forEach((topic, idx) => {
-            if (!alreadyAssignedTopics.has(topic.toLowerCase()) && hasSeatAvailable(topic, round)) {
-              const currentEnrolled = occupancy.get(topic)[round];
-              candidates.push({ topic, rank: idx + 1, enrolled: currentEnrolled });
-            }
-          });
-
           if (candidates.length > 0) {
             if (balanceEmptyRooms) {
-              // If an under-enrolled session (< 3 students) is inside the student's top 3 picks, boost it so no choice is excluded
-              const underEnrolledTopPick = candidates.find(c => c.rank <= 3 && c.enrolled < 3);
-              if (underEnrolledTopPick) {
-                chosenTopic = underEnrolledTopPick.topic;
-                chosenRank = underEnrolledTopPick.rank;
-              } else {
-                chosenTopic = candidates[0].topic;
-                chosenRank = candidates[0].rank;
-              }
+              // Among top-3 available candidates, give slight boost to under-enrolled rooms (< 5 students)
+              const underEnrolledTop = candidates.find(c => c.rank <= 3 && occupancy.get(c.topic)[round] < 5);
+              const selected = underEnrolledTop || candidates[0];
+              chosenTopic = selected.topic;
+              chosenRank = selected.rank;
             } else {
               chosenTopic = candidates[0].topic;
               chosenRank = candidates[0].rank;
             }
-          } else {
-            // Fallback: Place into an open seat in the least-filled topic not yet taken by this student
+          } else if (!strictChoicesOnly) {
+            // Optional fallback when "Only assign from student's selected choices" is unchecked
             let fallbackTopics = allTopics
-              .filter(t => !alreadyAssignedTopics.has(t.toLowerCase()) && hasSeatAvailable(t, round))
+              .filter(t => !alreadyAssignedTopics.has(t) && hasSeatAvailable(t, round))
               .sort((a, b) => occupancy.get(a)[round] - occupancy.get(b)[round]);
+
+            if (fallbackTopics.length === 0) {
+              fallbackTopics = allTopics
+                .filter(t => !alreadyAssignedTopics.has(t) && isTopicAllowedInSession(t, round))
+                .sort((a, b) => (occupancy.get(a)[round] / getTopicCap(a)) - (occupancy.get(b)[round] / getTopicCap(b)));
+            }
+            if (fallbackTopics.length === 0) {
+              fallbackTopics = allTopics
+                .filter(t => !alreadyAssignedTopics.has(t))
+                .sort((a, b) => (occupancy.get(a)[round] / getTopicCap(a)) - (occupancy.get(b)[round] / getTopicCap(b)));
+            }
 
             if (fallbackTopics.length > 0) {
               chosenTopic = fallbackTopics[0];
@@ -884,136 +937,105 @@
           }
 
           if (chosenTopic) {
+            const isOverCap = occupancy.get(chosenTopic)[round] >= getTopicCap(chosenTopic);
             student.assignments[round] = {
               topic: chosenTopic,
               rank: chosenRank,
-              isFallback: chosenRank > student.choices.length
+              isFallback: chosenRank > student.choices.length,
+              isOverCap
             };
             occupancy.get(chosenTopic)[round] += 1;
-          } else {
-            student.assignments[round] = {
-              topic: 'Unassigned (All Rooms Full)',
-              rank: null,
-              isFallback: true
-            };
           }
         }
       }
 
-      // 5. Compute Metrics & Store Final Results
-      state.students = draftPool;
-      state.scheduledResults = draftPool.map(st => {
-        const validRanks = st.assignments.filter(a => a && a.rank !== null).map(a => a.rank);
-        const avgRank = validRanks.length > 0
-          ? validRanks.reduce((sum, r) => sum + r, 0) / validRanks.length
-          : 0;
-        const gotFirstChoice = st.assignments.some(a => a && a.rank === 1);
-        return {
-          ...st,
-          avgRank,
-          gotFirstChoice
-        };
+      // Sort final roster alphabetically by Last Name, First Name
+      students.sort((a, b) => {
+        const lastCmp = a.lastName.localeCompare(b.lastName);
+        return lastCmp !== 0 ? lastCmp : a.firstName.localeCompare(b.firstName);
       });
 
-      state.roomStats = allTopics.map(topic => {
-        const counts = occupancy.get(topic);
-        const cap = getTopicCap(topic);
-        const total = counts.reduce((s, c) => s + c, 0);
-        return { topic, cap, counts, total };
-      });
-
-      updateKPIs();
-      renderStudentTable();
-      renderRoomTable();
-
-      el.emptyStateGuide.classList.add('hidden');
-      el.resultsContainer.classList.remove('hidden');
+      state.scheduledStudents = students;
+      state.occupancyMap = occupancy;
       el.btnDownloadCsv.disabled = false;
+
+      renderTopicCapsEditor();
+      updateSummaryStats();
+      renderResultsTables();
+      el.resultsSection.classList.remove('hidden');
     }
 
     /**
-     * Update Top KPI Cards
+     * Update Top Summary Metrics
      */
-    function updateKPIs() {
-      const total = state.scheduledResults.length;
-      if (total === 0) return;
+    function updateSummaryStats() {
+      const students = state.scheduledStudents;
+      el.statTotalStudents.textContent = students.length;
+      el.statActiveTopics.textContent = state.allTopics.length;
 
-      const gotFirstCount = state.scheduledResults.filter(s => s.gotFirstChoice).length;
-      const firstPct = Math.round((gotFirstCount / total) * 100);
-
+      let totalAssignedRanks = 0;
       let totalAssignedSlots = 0;
-      let topThreeSlots = 0;
-      let rankSum = 0;
+      let studentsWithFirstChoice = 0;
 
-      state.scheduledResults.forEach(s => {
-        s.assignments.forEach(a => {
-          if (a && a.rank !== null) {
-            totalAssignedSlots++;
-            rankSum += a.rank;
-            if (a.rank <= 3) topThreeSlots++;
+      students.forEach(st => {
+        let gotFirst = false;
+        st.assignments.forEach(a => {
+          if (a) {
+            totalAssignedRanks += a.rank;
+            totalAssignedSlots += 1;
+            if (a.rank === 1) gotFirst = true;
           }
         });
+        if (gotFirst) studentsWithFirstChoice += 1;
       });
 
-      const topThreePct = totalAssignedSlots > 0 ? Math.round((topThreeSlots / totalAssignedSlots) * 100) : 0;
-      const overallAvgRank = totalAssignedSlots > 0 ? (rankSum / totalAssignedSlots).toFixed(2) : '0.00';
+      const avgRank = totalAssignedSlots > 0 ? (totalAssignedRanks / totalAssignedSlots).toFixed(2) : '—';
+      const firstPct = students.length > 0 ? Math.round((studentsWithFirstChoice / students.length) * 100) : 0;
 
-      el.kpiTotalStudents.textContent = total;
-      el.kpiRoomCapNote.textContent = `${state.sessionLabels.length} Sessions per student`;
-      el.kpiFirstChoicePct.textContent = `${firstPct}%`;
-      el.kpiTopThreePct.textContent = `${topThreePct}%`;
-      el.kpiAvgRank.textContent = overallAvgRank;
-      el.kpiActiveSessions.textContent = `${state.roomStats.length} active topics`;
+      el.statAvgRank.textContent = avgRank;
+      el.statGotFirstChoice.textContent = `${firstPct}%`;
     }
 
     /**
-     * Render Student Schedules Table
+     * Render Student Schedule Table & Room Occupancy Table
      */
-    function renderStudentTable() {
-      const query = el.searchInput.value.trim().toLowerCase();
-      const sortBy = el.sortSelect.value;
+    function renderResultsTables() {
+      const query = (el.searchScheduleInput.value || '').trim().toLowerCase();
 
-      let filtered = state.scheduledResults.filter(st => {
-        if (!query) return true;
-        const fullName = `${st.firstName} ${st.lastName}`.toLowerCase();
-        const reverseName = `${st.lastName}, ${st.firstName}`.toLowerCase();
-        const hasSession = st.assignments.some(a => a && a.topic.toLowerCase().includes(query));
-        return fullName.includes(query) || reverseName.includes(query) || hasSession;
-      });
-
-      filtered.sort((a, b) => {
-        if (sortBy === 'lastName') {
-          return a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName);
-        }
-        if (sortBy === 'firstName') {
-          return a.firstName.localeCompare(b.firstName) || a.lastName.localeCompare(b.lastName);
-        }
-        if (sortBy === 'lottery') {
-          return a.lotteryNumber - b.lotteryNumber;
-        }
-        if (sortBy === 'avgRank') {
-          return a.avgRank - b.avgRank;
-        }
-        return 0;
-      });
-
-      // Table Header
+      // 1. Student Schedules Header
       el.studentTableHead.innerHTML = `
-        <th class="py-3 px-4">Student Name</th>
-        <th class="py-3 px-3 text-center">Lottery #</th>
-        ${state.sessionLabels.map(lbl => `<th class="py-3 px-4">${escapeHtml(lbl)}</th>`).join('')}
-        <th class="py-3 px-3 text-right">Avg Rank</th>
+        <tr>
+          <th class="py-3 px-4">Student Name</th>
+          ${state.sessionLabels.map(lbl => `<th class="py-3 px-4">${escapeHtml(lbl)}</th>`).join('')}
+          <th class="py-3 px-4 text-right">Avg Rank</th>
+        </tr>
       `;
 
-      // Table Rows
-      el.studentTableBody.innerHTML = filtered.map(st => {
+      const filteredStudents = state.scheduledStudents.filter(st => {
+        if (!query) return true;
+        const fullName = `${st.firstName} ${st.lastName} ${st.lastName}, ${st.firstName}`.toLowerCase();
+        if (fullName.includes(query)) return true;
+        return st.assignments.some(a => a && a.topic.toLowerCase().includes(query));
+      });
+
+      el.studentTableBody.innerHTML = filteredStudents.map(st => {
         const sessionCells = st.assignments.map(a => {
-          if (!a) return `<td class="py-3 px-4 text-slate-400">—</td>`;
+          if (!a) {
+            return `
+              <td class="py-3 px-4">
+                <span class="inline-block px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 text-slate-500 border border-slate-200">
+                  Open / No Choice Available
+                </span>
+              </td>
+            `;
+          }
+
           let badgeClass = 'bg-slate-100 text-slate-700';
           let badgeText = `Choice #${a.rank}`;
+
           if (a.isFallback) {
             badgeClass = 'bg-amber-100 text-amber-800';
-            badgeText = 'Auto-Placed';
+            badgeText = 'Auto-Filled';
           } else if (a.rank === 1) {
             badgeClass = 'bg-emerald-100 text-emerald-800';
           } else if (a.rank === 2) {
@@ -1022,90 +1044,90 @@
             badgeClass = 'bg-sky-100 text-sky-800';
           }
 
+          const overflowBadge = a.isOverCap
+            ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] font-bold rounded bg-rose-100 text-rose-700">+1 Overflow</span>`
+            : '';
+
           return `
-            <td class="py-3 px-4">
-              <div class="font-medium text-slate-900">${escapeHtml(a.topic)}</div>
-              <span class="inline-block mt-1 px-2 py-0.5 text-[10px] font-semibold rounded-full ${badgeClass}">
-                ${badgeText}
-              </span>
+            <td class="py-3 px-4 align-top">
+              <div class="font-medium text-slate-900 text-xs sm:text-sm leading-snug">${escapeHtml(a.topic)}</div>
+              <div class="mt-1 flex flex-wrap items-center gap-1">
+                <span class="inline-block px-2 py-0.5 text-[11px] font-semibold rounded-md ${badgeClass}">${badgeText}</span>
+                ${overflowBadge}
+              </div>
             </td>
           `;
         }).join('');
+
+        const validAssignments = st.assignments.filter(Boolean);
+        const avgRank = validAssignments.length > 0
+          ? (validAssignments.reduce((s, x) => s + x.rank, 0) / validAssignments.length).toFixed(2)
+          : '—';
 
         return `
           <tr class="hover:bg-slate-50/90 transition">
             <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">
               ${escapeHtml(st.lastName)}, ${escapeHtml(st.firstName)}
             </td>
-            <td class="py-3 px-3 text-center font-mono text-xs text-slate-500">
-              #${st.lotteryNumber}
-            </td>
             ${sessionCells}
-            <td class="py-3 px-3 text-right font-semibold text-slate-700">
-              ${st.avgRank.toFixed(2)}
-            </td>
+            <td class="py-3 px-4 text-right font-mono text-xs font-semibold text-slate-600">${avgRank}</td>
           </tr>
         `;
       }).join('');
-    }
 
-    /**
-     * Render Session Occupancy & Caps Table
-     */
-    function renderRoomTable() {
+      // 2. Room Occupancy Table (Displays all 87 categories)
       el.roomTableHead.innerHTML = `
-        <th class="py-3 px-4">Presenter / Topic</th>
-        <th class="py-3 px-3 text-center">Cap / Session</th>
-        ${state.sessionLabels.map(lbl => `<th class="py-3 px-4 text-center">${escapeHtml(lbl)}</th>`).join('')}
-        <th class="py-3 px-4 text-right">Total Enrolled</th>
+        <tr>
+          <th class="py-3 px-4">Category / Session Topic</th>
+          <th class="py-3 px-4 text-center">Requests</th>
+          <th class="py-3 px-4 text-center">Room Cap</th>
+          ${state.sessionLabels.map(lbl => `<th class="py-3 px-4 text-center">${escapeHtml(lbl)}</th>`).join('')}
+          <th class="py-3 px-4 text-right">Total Enrolled</th>
+        </tr>
       `;
 
-      el.roomTableBody.innerHTML = state.roomStats.map(r => {
-        const countCells = r.counts.map(cnt => {
-          const pct = Math.min(100, Math.round((cnt / r.cap) * 100));
-          let pillColor = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-          if (cnt === 0) {
-            pillColor = 'bg-slate-100 text-slate-500 border-slate-200';
-          } else if (cnt >= r.cap) {
-            pillColor = 'bg-amber-50 text-amber-800 border-amber-200 font-bold';
+      const filteredTopics = state.allTopics.filter(t => !query || t.toLowerCase().includes(query));
+
+      el.roomTableBody.innerHTML = filteredTopics.map(topic => {
+        const cap = getTopicCap(topic);
+        const demand = state.topicDemandCounts.get(topic) || 0;
+        const counts = state.occupancyMap.get(topic) || Array(state.sessionLabels.length).fill(0);
+        const totalEnrolled = counts.reduce((a, b) => a + b, 0);
+
+        const countCells = counts.map((cnt, sIdx) => {
+          const allowed = isTopicAllowedInSession(topic, sIdx);
+          if (!allowed && cnt === 0) {
+            return `<td class="py-3 px-4 text-center text-xs text-slate-300">—</td>`;
           }
+          let pillClass = 'bg-slate-100 text-slate-700';
+          if (cnt > cap) pillClass = 'bg-rose-100 text-rose-800 font-bold';
+          else if (cnt === cap) pillClass = 'bg-amber-100 text-amber-800 font-semibold';
+          else if (cnt > 0) pillClass = 'bg-emerald-50 text-emerald-700 font-semibold';
+
           return `
             <td class="py-3 px-4 text-center">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs border ${pillColor}">
-                ${cnt} / ${r.cap} (${pct}%)
-              </span>
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs ${pillClass}">${cnt} / ${cap}</span>
             </td>
           `;
         }).join('');
 
         return `
           <tr class="hover:bg-slate-50/90 transition">
-            <td class="py-3 px-4 font-medium text-slate-900">${escapeHtml(r.topic)}</td>
-            <td class="py-3 px-3 text-center font-semibold text-slate-700">${r.cap}</td>
+            <td class="py-3 px-4 font-medium text-slate-900">${escapeHtml(topic)}</td>
+            <td class="py-3 px-4 text-center font-mono text-xs text-slate-500">${demand}</td>
+            <td class="py-3 px-4 text-center font-mono text-xs text-slate-600">${cap}</td>
             ${countCells}
-            <td class="py-3 px-4 text-right font-bold text-slate-900">${r.total}</td>
+            <td class="py-3 px-4 text-right font-bold text-slate-800">${totalEnrolled}</td>
           </tr>
         `;
       }).join('');
     }
 
     /**
-     * Export Final Schedule to CSV
+     * Generate & Download Final CSV File
      */
-    function downloadFinalCsv() {
-      if (state.scheduledResults.length === 0) return;
-
-      const sorted = [...state.scheduledResults].sort(
-        (a, b) => a.lastName.localeCompare(b.lastName) || a.firstName.localeCompare(b.firstName)
-      );
-
-      const headers = [
-        'Last Name',
-        'First Name',
-        'Lottery #',
-        ...state.sessionLabels.flatMap(lbl => [lbl, `${lbl} Choice Rank`]),
-        'Average Choice Rank'
-      ];
+    function downloadFinalCSV() {
+      if (state.scheduledStudents.length === 0) return;
 
       const escapeCsvCell = (val) => {
         const str = String(val ?? '');
@@ -1115,166 +1137,153 @@
         return str;
       };
 
-      const lines = [headers.map(escapeCsvCell).join(',')];
+      const headers = ['Last Name', 'First Name'];
+      state.sessionLabels.forEach(lbl => {
+        headers.push(lbl);
+        headers.push(`${lbl} Choice Rank`);
+      });
+      headers.push('Average Choice Rank');
 
-      sorted.forEach(st => {
-        const row = [
-          st.lastName,
-          st.firstName,
-          st.lotteryNumber,
-          ...st.assignments.flatMap(a => [
-            a ? a.topic : 'Unassigned',
-            a && a.rank !== null ? (a.isFallback ? 'Auto-Placed' : a.rank) : 'N/A'
-          ]),
-          st.avgRank.toFixed(2)
-        ];
-        lines.push(row.map(escapeCsvCell).join(','));
+      const csvRows = [headers.map(escapeCsvCell).join(',')];
+
+      state.scheduledStudents.forEach(st => {
+        const row = [st.lastName, st.firstName];
+        const valid = [];
+
+        st.assignments.forEach(a => {
+          if (a) {
+            row.push(a.topic);
+            row.push(a.isFallback ? 'Auto-Filled' : a.rank);
+            valid.push(a.rank);
+          } else {
+            row.push('Open / No Choice Available');
+            row.push('');
+          }
+        });
+
+        const avg = valid.length > 0
+          ? (valid.reduce((s, r) => s + r, 0) / valid.length).toFixed(2)
+          : '';
+        row.push(avg);
+        csvRows.push(row.map(escapeCsvCell).join(','));
       });
 
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'career_fair_snake_draft_schedules.csv';
+      link.setAttribute('download', 'career_fair_snake_draft_schedules.csv');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
+
       showToast('Final student schedule CSV downloaded!', 'success');
     }
 
     /**
-     * Built-in Sample Dataset (36 Students, 10 Topics)
+     * Built-in Sample Dataset
      */
-    function generateSampleCsv() {
-      const topics = [
-        'Software Engineer (Google)',
-        'Medical Doctor / Physician (Kaiser)',
-        'Airline Pilot (Hawaiian Airlines)',
-        'Law Enforcement (HPD)',
-        'Culinary Arts / Chef (MW Restaurant)',
-        'Game Design (Tetris Company)',
-        'Architecture (Urban Works)',
-        'Marine Biology (UH Manoa)',
-        'Finance / Banking (First Hawaiian Bank)',
-        'Veterinarian (Aloha Vet)'
-      ];
-
-      const firstNames = [
-        'Liam', 'Emma', 'Noah', 'Olivia', 'Ethan', 'Ava', 'Lucas', 'Sophia', 'Mason', 'Isabella',
-        'Logan', 'Mia', 'Caleb', 'Charlotte', 'Aiden', 'Amelia', 'Jackson', 'Harper', 'Kai', 'Evelyn',
-        'Jayden', 'Abigail', 'Mateo', 'Emily', 'Owen', 'Ella', 'Elijah', 'Madison', 'Gabriel', 'Scarlett',
-        'Julian', 'Aria', 'Leo', 'Chloe', 'Isaac', 'Lily'
-      ];
-
-      const lastNames = [
-        'Tanaka', 'Wong', 'Silva', 'Kaneshiro', 'Lee', 'Takahashi', 'Nakamura', 'Reyes', 'Fujimoto', 'Higa',
-        'Kim', 'Gomez', 'Ching', 'Sato', 'Lum', 'Almeida', 'Matsumura', 'Chen', 'Kahananui', 'Mendoza',
-        'Oshiro', 'Bautista', 'Yamamoto', 'Santos', 'Uehara', 'Dela Cruz', 'Miyashiro', 'fernandez', 'Arakaki', 'Lopez',
-        'Shimabukuro', 'Ramos', 'Tengan', 'Castillo', 'Hokama', 'Rivera'
-      ];
-
-      const rows = [['First Name', 'Last Name', 'Choice 1', 'Choice 2', 'Choice 3', 'Choice 4', 'Choice 5', 'Choice 6']];
-
-      for (let i = 0; i < 36; i++) {
-        // Weighted shuffle so some sessions are super popular and others are niche
-        const pool = [...topics];
-        const picks = [];
-        for (let c = 0; c < 6; c++) {
-          const idx = Math.floor(Math.pow(Math.random(), 1.35) * pool.length);
-          picks.push(pool.splice(idx, 1)[0]);
-        }
-        const lname = lastNames[i][0].toUpperCase() + lastNames[i].slice(1);
-        rows.push([firstNames[i], lname, ...picks]);
-      }
-
-      return rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
-    }
+    const SAMPLE_CSV = `Timestamp,First Name,Last Name,Interest [Medical Doctor],Interest [Software Engineer],Interest [Law Enforcement],Interest [Architecture],Interest [Marine Biology],Interest [Culinary Arts],Interest [Airline Pilot],Interest [Finance & Banking],Interest [Graphic Design],Interest [Veterinarian]
+2023/03/01 8:10:00 AM,Maya,Lin,First Choice,Second Choice,,Third Choice,,,Fourth Choice,,,
+2023/03/01 8:11:12 AM,Jordan,Kaneshiro,,First Choice,Third Choice,,Second Choice,,,,Fourth Choice,
+2023/03/01 8:12:05 AM,Liam,Takahashi,Second Choice,,,First Choice,,,Third Choice,Fourth Choice,,
+2023/03/01 8:14:22 AM,Chloe,Wong,,,,Third Choice,First Choice,Second Choice,,,,Fourth Choice
+2023/03/01 8:15:40 AM,Ethan,Nakamura,First Choice,Third Choice,Second Choice,,,,Fourth Choice,,,
+2023/03/01 8:17:09 AM,Sofia,Reyes,,,,,Second Choice,First Choice,,Fourth Choice,Third Choice,
+2023/03/01 8:18:55 AM,Noah,Higa,,First Choice,,,Fourth Choice,,Second Choice,Third Choice,,
+2023/03/01 8:20:14 AM,Ava,Matsumura,Third Choice,,,,First Choice,Fourth Choice,,,,Second Choice
+2023/03/01 8:22:30 AM,Lucas,Ching,,,First Choice,Second Choice,,,Third Choice,Fourth Choice,,
+2023/03/01 8:24:11 AM,Isabella,Fujimoto,Second Choice,First Choice,,,,Third Choice,,,Fourth Choice,
+2023/03/01 8:25:48 AM,Mason,Sato,,,,First Choice,Third Choice,,Second Choice,Fourth Choice,,
+2023/03/01 8:27:19 AM,Mia,Tanaka,First Choice,,,,,Second Choice,,,Fourth Choice,Third Choice`;
 
     /**
      * Event Listeners
      */
-    // Toggle between Upload File and Paste Data tabs
-    el.btnModeUpload.addEventListener('click', () => {
-      el.uploadModePanel.classList.remove('hidden');
-      el.pasteModePanel.classList.add('hidden');
-      el.btnModeUpload.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer';
-      el.btnModePaste.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    el.tabUploadMode.addEventListener('click', () => {
+      el.tabUploadMode.className = 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition cursor-pointer';
+      el.tabPasteMode.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      el.panelUploadMode.classList.remove('hidden');
+      el.panelPasteMode.classList.add('hidden');
     });
 
-    el.btnModePaste.addEventListener('click', () => {
-      el.pasteModePanel.classList.remove('hidden');
-      el.uploadModePanel.classList.add('hidden');
-      el.btnModePaste.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer';
-      el.btnModeUpload.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    el.tabPasteMode.addEventListener('click', () => {
+      el.tabPasteMode.className = 'px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition cursor-pointer';
+      el.tabUploadMode.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      el.panelPasteMode.classList.remove('hidden');
+      el.panelUploadMode.classList.add('hidden');
     });
 
-    el.btnLoadPasted.addEventListener('click', () => {
-      const text = el.csvPasteArea.value.trim();
-      if (!text) {
-        showToast('Please paste CSV or spreadsheet rows into the text box first.', 'error');
-        return;
-      }
-      loadStudentCsvText(text, 'Pasted Data');
-    });
-
-    // File Upload & Drag-and-Drop Handlers
     el.csvFileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
+      const file = e.target.files[0];
       if (!file) return;
+      el.uploadedFileName.textContent = file.name;
       const reader = new FileReader();
-      reader.onload = (ev) => loadStudentCsvText(ev.target.result, file.name);
-      reader.onerror = () => showToast('Unable to read the selected file.', 'error');
+      reader.onload = (ev) => loadStudentCSVData(ev.target.result, file.name);
       reader.readAsText(file);
     });
 
     el.dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      el.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/60');
+      el.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40');
     });
 
     el.dropZone.addEventListener('dragleave', () => {
-      el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/60');
+      el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
     });
 
     el.dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/60');
-      const file = e.dataTransfer?.files?.[0];
+      el.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+      const file = e.dataTransfer.files[0];
       if (!file) return;
+      el.uploadedFileName.textContent = file.name;
       const reader = new FileReader();
-      reader.onload = (ev) => loadStudentCsvText(ev.target.result, file.name);
-      reader.onerror = () => showToast('Unable to read the dropped file.', 'error');
+      reader.onload = (ev) => loadStudentCSVData(ev.target.result, file.name);
       reader.readAsText(file);
     });
 
-    // Optional Session Availability CSV Handlers
-    el.sessionCsvInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => loadSessionsCsvText(ev.target.result, file.name);
-      reader.readAsText(file);
-    });
-
-    el.btnClearSessionCsv.addEventListener('click', () => {
-      state.sessionAvailability = null;
-      el.sessionCsvInput.value = '';
-      el.sessionCsvStatus.classList.add('hidden');
-      el.btnClearSessionCsv.classList.add('hidden');
-      if (state.rawRows.length > 0) runSnakeDraft(false);
-    });
-
-    // Configuration Controls
-    el.btnApplyDefaultCap.addEventListener('click', () => {
-      const newDefault = Math.max(1, parseInt(el.roomCapInput.value, 10) || 25);
-      el.roomCapInput.value = newDefault;
-      for (const key of state.topicCaps.keys()) {
-        state.topicCaps.set(key, newDefault);
+    el.btnParsePasted.addEventListener('click', () => {
+      const text = el.csvPasteArea.value;
+      if (!text.trim()) {
+        showToast('Please paste CSV or spreadsheet rows first.', 'warning');
+        return;
       }
+      loadStudentCSVData(text, 'Pasted Data');
+    });
+
+    el.sessionScheduleInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => loadSessionScheduleCSV(ev.target.result);
+      reader.readAsText(file);
+    });
+
+    el.btnLoadSample.addEventListener('click', () => {
+      el.uploadedFileName.textContent = 'sample_career_fair_responses.csv';
+      el.roomCapInput.value = '4';
+      loadStudentCSVData(SAMPLE_CSV, 'Sample CSV');
+    });
+
+    el.btnRunDraft.addEventListener('click', () => {
+      runSnakeDraft(false);
+      showToast('Updated schedules using current room caps and rules.', 'info');
+    });
+
+    el.btnReshuffleDraft.addEventListener('click', () => {
+      runSnakeDraft(true);
+      showToast('Lottery order reshuffled and schedules regenerated.', 'success');
+    });
+
+    el.btnDownloadCsv.addEventListener('click', downloadFinalCSV);
+
+    el.roomCapInput.addEventListener('change', () => {
       if (state.rawRows.length > 0) {
+        const newDefault = Math.max(1, parseInt(el.roomCapInput.value, 10) || 25);
+        state.allTopics.forEach(t => state.topicCaps.set(t, newDefault));
         runSnakeDraft(false);
-        showToast(`Reset all session caps to ${newDefault}.`, 'info');
       }
     });
 
@@ -1282,48 +1291,56 @@
       if (state.rawRows.length > 0) runSnakeDraft(false);
     });
 
+    el.chkStrictChoicesOnly.addEventListener('change', () => {
+      if (state.rawRows.length > 0) runSnakeDraft(false);
+    });
+
+    el.chkBalanceEmptyRooms.addEventListener('change', () => {
+      if (state.rawRows.length > 0) runSnakeDraft(false);
+    });
+
+    el.chkSatisfactionRound3.addEventListener('change', () => {
+      if (state.rawRows.length > 0) runSnakeDraft(false);
+    });
+
+    el.chkRandomizeOrder.addEventListener('change', () => {
+      if (state.rawRows.length > 0) runSnakeDraft(true);
+    });
+
     el.mapFirstName.addEventListener('change', () => {
+      state.firstNameCol = el.mapFirstName.value;
       if (state.rawRows.length > 0) runSnakeDraft(false);
     });
 
     el.mapLastName.addEventListener('change', () => {
+      state.lastNameCol = el.mapLastName.value;
       if (state.rawRows.length > 0) runSnakeDraft(false);
     });
 
-    el.btnToggleCapsGrid.addEventListener('click', () => {
-      const isHidden = el.customCapsGrid.classList.toggle('hidden');
-      el.btnToggleCapsGrid.textContent = isHidden ? 'Expand' : 'Collapse';
+    el.searchCategoryCapInput.addEventListener('input', renderTopicCapsEditor);
+
+    el.btnApplyDefaultCapAll.addEventListener('click', () => {
+      const defCap = Math.max(1, parseInt(el.roomCapInput.value, 10) || 25);
+      state.allTopics.forEach(t => state.topicCaps.set(t, defCap));
+      runSnakeDraft(false);
+      showToast(`Reset all ${state.allTopics.length} categories to ${defCap} seats.`, 'info');
     });
 
-    // Run / Re-Roll / Sample / Export Buttons
-    el.btnLoadSample.addEventListener('click', () => {
-      const sampleCsv = generateSampleCsv();
-      loadStudentCsvText(sampleCsv, 'sample_student_selections.csv');
+    el.searchScheduleInput.addEventListener('input', renderResultsTables);
+
+    el.viewTabStudents.addEventListener('click', () => {
+      el.viewTabStudents.className = 'px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer';
+      el.viewTabRooms.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      el.studentSchedulesPanel.classList.remove('hidden');
+      el.roomOccupancyPanel.classList.add('hidden');
     });
 
-    el.btnGenerate.addEventListener('click', () => runSnakeDraft(false));
-    el.btnReroll.addEventListener('click', () => runSnakeDraft(true));
-    el.btnDownloadCsv.addEventListener('click', downloadFinalCsv);
-
-    // Results Tabs & Filtering
-    el.tabStudents.addEventListener('click', () => {
-      el.panelStudents.classList.remove('hidden');
-      el.panelRooms.classList.add('hidden');
-      el.studentControls.classList.remove('hidden');
-      el.tabStudents.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
-      el.tabRooms.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition cursor-pointer';
+    el.viewTabRooms.addEventListener('click', () => {
+      el.viewTabRooms.className = 'px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer';
+      el.viewTabStudents.className = 'px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      el.roomOccupancyPanel.classList.remove('hidden');
+      el.studentSchedulesPanel.classList.add('hidden');
     });
-
-    el.tabRooms.addEventListener('click', () => {
-      el.panelRooms.classList.remove('hidden');
-      el.panelStudents.classList.add('hidden');
-      el.studentControls.classList.add('hidden');
-      el.tabRooms.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
-      el.tabStudents.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition cursor-pointer';
-    });
-
-    el.searchInput.addEventListener('input', renderStudentTable);
-    el.sortSelect.addEventListener('change', renderStudentTable);
   </script>
 </body>
 </html>
